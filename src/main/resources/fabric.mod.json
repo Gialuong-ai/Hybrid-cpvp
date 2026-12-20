@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "hybrid-cpvp-base",
+  "version": "${version}",
+  "name": "Hybrid CPvP Base",
+  "description": "Core framework for a dual-mode Fabric mod: runs standalone, or auto-registers as a Meteor Client addon when Meteor is present.",
+  "authors": [
+    "dj"
+  ],
+  "contact": {
+    "homepage": "https://github.com/your-org/hybrid-cpvp-base",
+    "sources": "https://github.com/your-org/hybrid-cpvp-base"
+  },
+  "license": "MIT",
+  "environment": "client",
+
+  "entrypoints": {
+    "client": [
+      "com.hybridcpvp.base.HybridMod"
+    ],
+    "meteor": [
+      "com.hybridcpvp.base.HybridMeteorAddon"
+    ]
+  },
+
+  "mixins": [],
+
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "fabric-api": "*",
+    "minecraft": "~1.21.4",
+    "java": ">=21"
+  }
+}
