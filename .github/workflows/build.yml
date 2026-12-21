@@ -19,26 +19,27 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Ensure Gradle Wrapper
+      - name: Setup Gradle 8.12
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.12"
+
+      - name: Ensure Gradle Wrapper 8.12
         run: |
           if [ ! -f "./gradlew" ]; then
-            gradle wrapper --gradle-version 8.11.1 || true
+            gradle wrapper --gradle-version 8.12 --distribution-type bin
           fi
-          chmod +x ./gradlew || true
+          chmod +x ./gradlew
 
       - name: Build Jar
-        run: |
-          if [ -f "./gradlew" ]; then
-            ./gradlew build --no-daemon
-          else
-            gradle build --no-daemon
-          fi
+        run: ./gradlew build --no-daemon --stacktrace
 
       - name: Upload Remapped Jar
         uses: actions/upload-artifact@v4
         with:
-          name: crystalcore-jar
+          name: hybrid-cpvp-jar
           path: |
             build/libs/*.jar
             !build/libs/*-dev.jar
             !build/libs/*-sources.jar
+          if-no-files-found: error
